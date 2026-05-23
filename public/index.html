@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kursprogramm</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #222; background: #fff; }
+
+/* Day nav */
+.nav { display: flex; overflow-x: auto; border-bottom: 1px solid #e0e0e0; background: #fafafa; position: sticky; top: 0; z-index: 10; }
+.nav::-webkit-scrollbar { display: none; }
+.nav { -ms-overflow-style: none; scrollbar-width: none; }
+.nav-btn { flex: 0 0 auto; padding: 10px 12px; border: none; background: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 1px; border-bottom: 2px solid transparent; font-family: inherit; }
+.nav-btn.active { border-bottom-color: #333; font-weight: 600; }
+.nav-btn.today:not(.active) { background: #fffdf2; }
+.nav-wd { font-size: 10px; font-weight: 600; color: #777; }
+.nav-dt { font-size: 12px; font-weight: 400; }
+.nav-btn.active .nav-dt { font-weight: 600; }
+
+/* Day header (mobile) */
+.day-info { padding: 10px 14px 2px; display: flex; align-items: center; gap: 8px; }
+.day-info .tv { font-size: 16px; font-weight: 600; }
+.today-pill { font-size: 9px; font-weight: 600; background: #fef3cd; color: #8a6d14; padding: 2px 7px; border-radius: 8px; }
+
+/* Grid (mobile) */
+.m-grid { display: flex; padding: 6px 10px 28px; }
+.m-time-col { width: 36px; flex-shrink: 0; position: relative; }
+.m-block-col { flex: 1; position: relative; margin-left: 2px; }
+
+/* Grid (desktop) */
+.d-wrap { display: flex; min-width: 950px; overflow-x: auto; }
+.d-time-col { width: 44px; flex-shrink: 0; border-right: 1px solid #e0e0e0; }
+.d-time-head { height: 48px; border-bottom: 1px solid #ddd; }
+.d-time-body { position: relative; }
+.d-day-col { flex: 1; min-width: 90px; border-right: 1px solid #e8e8e8; }
+.d-day-col.vortag { border-right: 2px solid #ccc; max-width: 105px; }
+.d-day-head { height: 48px; display: flex; flex-direction: column; justify-content: center; align-items: center; border-bottom: 1px solid #ddd; padding: 2px 0; }
+.d-day-head.today { border-bottom: 2px solid #d4a017; background: #fffdf2; }
+.d-day-head .tv { font-size: 12px; font-weight: 600; }
+.d-day-head .sub { font-size: 9px; color: #999; }
+.d-day-body { position: relative; }
+.d-day-body.today { background: #fffef8; }
+
+/* Shared */
+.hour-line { position: absolute; left: 0; right: 0; border-top: 1px solid #f3f3f3; }
+.time-label { position: absolute; font-size: 9px; color: #aaa; transform: translateY(-6px); font-variant-numeric: tabular-nums; }
+
+.blk { position: absolute; left: 1px; right: 1px; border-radius: 2px; display: flex; align-items: center; justify-content: center; cursor: pointer; overflow: hidden; font-weight: 500; text-align: center; padding: 1px 3px; line-height: 1.15; transition: filter .1s; }
+.blk:hover { filter: brightness(.93); }
+.blk .dot { color: rgba(0,0,0,.35); margin-left: 3px; }
+
+/* Detail overlay */
+.overlay { position: fixed; inset: 0; background: rgba(0,0,0,.2); display: flex; justify-content: center; align-items: center; z-index: 100; padding: 16px; }
+.detail-card { background: #fff; border-radius: 6px; width: 100%; max-width: 340px; box-shadow: 0 4px 20px rgba(0,0,0,.12); }
+.detail-head { padding: 12px 16px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; }
+.detail-title { font-weight: 600; font-size: 14px; }
+.detail-time { font-size: 11px; color: #888; margin-top: 1px; }
+.detail-close { background: none; border: none; font-size: 20px; cursor: pointer; color: #999; padding: 0 2px; font-family: inherit; }
+.detail-body { padding: 10px 16px 14px; display: flex; flex-direction: column; gap: 8px; }
+.detail-row { display: flex; gap: 8px; }
+.detail-label { font-size: 11px; font-weight: 600; color: #888; width: 68px; flex-shrink: 0; }
+.detail-val { font-size: 12px; }
+.detail-link { font-size: 12px; color: #2563eb; text-decoration: none; display: block; }
+.detail-empty { padding: 16px; color: #bbb; font-size: 12px; text-align: center; }
+
+.hidden { display: none; }
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav"></nav>
+<div id="day-info" class="day-info hidden"></div>
+<div id="mobile-view" class="hidden"></div>
+<div id="desktop-view" class="hidden"></div>
+<div id="overlay" class="overlay hidden"></div>
+
+<script>
+var TYPES = {
+  rf:  { bg: '#ff8080' },
+  rqf: { bg: '#ff80ff' },
+  bl:  { bg: '#FF9800' },
+  es:  { bg: '#BBBBBB' },
+  tnb: { bg: '#4DBB52' },
+  s:   { bg: '#ECECEC' },
+  sg:  { bg: '#a0a060' },
+  u:   { bg: '#90B7E4' }
+};
+
+var PX15 = 20;
+var START_H = 8;
+var schedule = [];
+var currentDay = 0;
+var mode = 'mobile';
+
+function toMin(t) { var p = t.split(':'); return parseInt(p[0]) * 60 + parseInt(p[1]); }
+function yPos(t) { return ((toMin(t) - START_H * 60) / 15) * PX15; }
+function bH(a, b) { return Math.max(((toMin(b) - toMin(a)) / 15) * PX15 - 1, 14); }
+
+function todayStr() {
+  var d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+
+function getHours() {
+  var hrs = [];
+  for (var h = START_H; h <= 23; h++) hrs.push({ label: String(h).padStart(2, '0') + ':00', min: h * 60 });
+  return hrs;
+}
+
+function hasDetails(block) {
+  return block.ort || (block.mitnehmen && block.mitnehmen.length > 0) || (block.links && block.links.length > 0);
+}
+
+function showDetail(di, bi) {
+  var block = schedule[di].blocks[bi];
+  var has = hasDetails(block);
+  var html = '<div class="detail-card">';
+  html += '<div class="detail-head"><div>';
+  html += '<div class="detail-title">' + esc(block.title) + '</div>';
+  html += '<div class="detail-time">' + block.start + ' – ' + block.end + '</div>';
+  html += '</div><button class="detail-close" onclick="hideDetail()">×</button></div>';
+  if (has) {
+    html += '<div class="detail-body">';
+    if (block.ort) html += '<div class="detail-row"><span class="detail-label">Ort</span><span class="detail-val">' + esc(block.ort) + '</span></div>';
+    if (block.mitnehmen && block.mitnehmen.length > 0) html += '<div class="detail-row"><span class="detail-label">Mitnehmen</span><span class="detail-val">' + esc(block.mitnehmen.join(', ')) + '</span></div>';
+    if (block.links && block.links.length > 0) {
+      html += '<div class="detail-row"><span class="detail-label">Links</span><div>';
+      block.links.forEach(function(l) { html += '<a class="detail-link" href="' + esc(l.url) + '" target="_blank">' + esc(l.label) + '</a>'; });
+      html += '</div></div>';
+    }
+    html += '</div>';
+  } else {
+    html += '<div class="detail-empty">Keine Details hinterlegt.</div>';
+  }
+  html += '</div>';
+  var el = document.getElementById('overlay');
+  el.innerHTML = html;
+  el.classList.remove('hidden');
+  el.onclick = function(e) { if (e.target === el) hideDetail(); };
+}
+
+function hideDetail() { document.getElementById('overlay').classList.add('hidden'); }
+
+function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+function renderNav() {
+  var nav = document.getElementById('nav');
+  var today = todayStr();
+  var html = '';
+  schedule.forEach(function(day, i) {
+    var cls = 'nav-btn';
+    if (i === currentDay) cls += ' active';
+    if (day.date === today && i !== currentDay) cls += ' today';
+    html += '<button class="' + cls + '" data-idx="' + i + '">';
+    html += '<span class="nav-wd">' + day.weekday + '</span>';
+    html += '<span class="nav-dt">' + day.date.slice(8) + '.' + day.date.slice(5, 7).replace(/^0/, '') + '</span>';
+    html += '</button>';
+  });
+  nav.innerHTML = html;
+  nav.querySelectorAll('.nav-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      currentDay = parseInt(this.getAttribute('data-idx'));
+      render();
+    });
+  });
+}
+
+function renderMobile() {
+  var day = schedule[currentDay];
+  var today = todayStr();
+  var hours = getHours();
+  var lastBlock = day.blocks[day.blocks.length - 1];
+  var gridH = yPos(lastBlock.end);
+
+  // day info
+  var info = document.getElementById('day-info');
+  info.innerHTML = '<span class="tv">' + esc(day.tv) + '</span>' + (day.date === today ? '<span class="today-pill">heute</span>' : '');
+  info.classList.remove('hidden');
+
+  var wrap = document.getElementById('mobile-view');
+  var html = '<div class="m-grid"><div class="m-time-col" style="height:' + gridH + 'px">';
+  hours.forEach(function(h) {
+    var t = yPos(h.label);
+    if (t <= gridH) html += '<div class="time-label" style="top:' + t + 'px">' + h.label + '</div>';
+  });
+  html += '</div><div class="m-block-col" style="height:' + gridH + 'px">';
+  hours.forEach(function(h) {
+    var t = yPos(h.label);
+    if (t <= gridH) html += '<div class="hour-line" style="top:' + t + 'px"></div>';
+  });
+  day.blocks.forEach(function(b, bi) {
+    var typ = TYPES[b.type] || TYPES.s;
+    var top = yPos(b.start);
+    var height = bH(b.start, b.end);
+    var fs = height < 25 ? 9 : height < 40 ? 11 : 13;
+    var dot = hasDetails(b) ? '<span class="dot">·</span>' : '';
+    html += '<div class="blk" style="top:' + top + 'px;height:' + height + 'px;background:' + typ.bg + ';font-size:' + fs + 'px" data-di="' + currentDay + '" data-bi="' + bi + '">' + esc(b.title) + dot + '</div>';
+  });
+  html += '</div></div>';
+  wrap.innerHTML = html;
+  wrap.classList.remove('hidden');
+  document.getElementById('desktop-view').classList.add('hidden');
+
+  wrap.querySelectorAll('.blk').forEach(function(el) {
+    el.addEventListener('click', function() { showDetail(parseInt(this.dataset.di), parseInt(this.dataset.bi)); });
+  });
+}
+
+function renderDesktop() {
+  var today = todayStr();
+  var hours = getHours();
+  var latestEnd = '08:00';
+  schedule.forEach(function(day) {
+    var e = day.blocks[day.blocks.length - 1].end;
+    if (toMin(e) > toMin(latestEnd)) latestEnd = e;
+  });
+  var gridH = yPos(latestEnd);
+
+  document.getElementById('day-info').classList.add('hidden');
+  document.getElementById('mobile-view').classList.add('hidden');
+
+  var wrap = document.getElementById('desktop-view');
+  var html = '<div class="d-wrap">';
+
+  // time column
+  html += '<div class="d-time-col"><div class="d-time-head"></div><div class="d-time-body" style="height:' + gridH + 'px">';
+  hours.forEach(function(h) {
+    var t = yPos(h.label);
+    if (t <= gridH) html += '<div class="time-label" style="top:' + t + 'px;right:5px">' + h.label + '</div>';
+  });
+  html += '</div></div>';
+
+  // day columns
+  schedule.forEach(function(day, di) {
+    var isToday = day.date === today;
+    var isVortag = day.label === 'Vortag';
+    html += '<div class="d-day-col' + (isVortag ? ' vortag' : '') + '">';
+    html += '<div class="d-day-head' + (isToday ? ' today' : '') + '">';
+    html += '<div class="tv">' + esc(day.tv) + '</div>';
+    html += '<div class="sub">' + day.weekday + ' ' + day.date.slice(8) + '.' + day.date.slice(5, 7).replace(/^0/, '') + '</div>';
+    html += '</div>';
+    html += '<div class="d-day-body' + (isToday ? ' today' : '') + '" style="height:' + gridH + 'px">';
+    hours.forEach(function(h) {
+      var t = yPos(h.label);
+      if (t <= gridH) html += '<div class="hour-line" style="top:' + t + 'px"></div>';
+    });
+    day.blocks.forEach(function(b, bi) {
+      var typ = TYPES[b.type] || TYPES.s;
+      var top = yPos(b.start);
+      var height = bH(b.start, b.end);
+      var fs = height < 25 ? 8 : height < 40 ? 9 : 11;
+      var dot = hasDetails(b) ? '<span class="dot">·</span>' : '';
+      html += '<div class="blk" style="top:' + top + 'px;height:' + height + 'px;background:' + typ.bg + ';font-size:' + fs + 'px" data-di="' + di + '" data-bi="' + bi + '">' + esc(b.title) + dot + '</div>';
+    });
+    html += '</div></div>';
+  });
+
+  html += '</div>';
+  wrap.innerHTML = html;
+  wrap.classList.remove('hidden');
+
+  wrap.querySelectorAll('.blk').forEach(function(el) {
+    el.addEventListener('click', function() { showDetail(parseInt(this.dataset.di), parseInt(this.dataset.bi)); });
+  });
+}
+
+function render() {
+  renderNav();
+  if (mode === 'desktop') renderDesktop();
+  else renderMobile();
+}
+
+function checkMode() {
+  var newMode = window.innerWidth >= 800 ? 'desktop' : 'mobile';
+  if (newMode !== mode) { mode = newMode; render(); }
+}
+
+// Init
+fetch('/api/schedule').then(function(r) { return r.json(); }).then(function(data) {
+  schedule = data;
+  var today = todayStr();
+  var idx = schedule.findIndex(function(d) { return d.date === today; });
+  if (idx >= 0) currentDay = idx;
+  checkMode();
+  render();
+  window.addEventListener('resize', checkMode);
+});
+</script>
+</body>
+</html>

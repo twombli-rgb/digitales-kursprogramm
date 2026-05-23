@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin – Kursprogramm</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #222; background: #f8f8f8; }
+
+/* Login */
+.login-wrap { display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+.login-box { background: #fff; border-radius: 8px; padding: 32px; max-width: 320px; width: 100%; box-shadow: 0 2px 12px rgba(0,0,0,.08); }
+.login-box h2 { font-size: 18px; margin-bottom: 16px; }
+.login-box input { width: 100%; padding: 10px 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px; margin-bottom: 12px; font-family: inherit; }
+.login-box button { width: 100%; padding: 10px; border: none; border-radius: 6px; background: #333; color: #fff; font-size: 14px; cursor: pointer; font-family: inherit; }
+.login-box button:hover { background: #555; }
+.login-err { color: #c00; font-size: 12px; margin-bottom: 8px; }
+
+/* Admin bar */
+.admin-bar { background: #333; color: #fff; padding: 8px 16px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; position: sticky; top: 0; z-index: 20; }
+.admin-bar button { background: none; border: 1px solid #666; color: #fff; padding: 4px 12px; border-radius: 4px; cursor: pointer; font-size: 12px; font-family: inherit; }
+.admin-bar button:hover { background: #555; }
+
+/* Day list */
+.day-section { margin: 16px; }
+.day-header { font-size: 14px; font-weight: 600; margin-bottom: 8px; padding: 8px 12px; background: #fff; border-radius: 6px; border-left: 4px solid #333; }
+.day-header .tv { color: #888; font-weight: 400; margin-left: 8px; }
+.block-list { display: flex; flex-direction: column; gap: 2px; }
+.block-item { display: flex; align-items: stretch; background: #fff; border-radius: 4px; overflow: hidden; cursor: pointer; transition: box-shadow .1s; }
+.block-item:hover { box-shadow: 0 1px 6px rgba(0,0,0,.1); }
+.block-color { width: 6px; flex-shrink: 0; }
+.block-main { flex: 1; padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; min-height: 40px; }
+.block-left .bl-title { font-size: 13px; font-weight: 500; }
+.block-left .bl-time { font-size: 10px; color: #999; margin-top: 1px; }
+.block-right { display: flex; gap: 8px; align-items: center; }
+.block-meta { font-size: 10px; color: #888; max-width: 180px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.block-edit-icon { font-size: 14px; color: #bbb; }
+.has-data { color: #2a7; }
+
+/* Edit overlay */
+.overlay { position: fixed; inset: 0; background: rgba(0,0,0,.3); display: flex; justify-content: center; align-items: flex-start; z-index: 100; padding: 40px 16px; overflow-y: auto; }
+.edit-card { background: #fff; border-radius: 8px; width: 100%; max-width: 480px; box-shadow: 0 8px 30px rgba(0,0,0,.15); }
+.edit-head { padding: 14px 16px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; }
+.edit-head h3 { font-size: 15px; }
+.edit-head .time { font-size: 12px; color: #888; }
+.edit-close { background: none; border: none; font-size: 20px; cursor: pointer; color: #999; font-family: inherit; }
+.edit-body { padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+.field label { display: block; font-size: 11px; font-weight: 600; color: #888; text-transform: uppercase; letter-spacing: .3px; margin-bottom: 4px; }
+.field input, .field textarea { width: 100%; padding: 8px 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 13px; font-family: inherit; }
+.field textarea { min-height: 60px; resize: vertical; }
+.field .hint { font-size: 10px; color: #aaa; margin-top: 2px; }
+
+/* Links section */
+.links-list { display: flex; flex-direction: column; gap: 6px; }
+.link-row { display: flex; gap: 6px; align-items: center; }
+.link-row input { flex: 1; padding: 6px 8px; border: 1px solid #ddd; border-radius: 4px; font-size: 12px; font-family: inherit; }
+.link-row button { background: none; border: none; font-size: 16px; cursor: pointer; color: #c00; padding: 0 4px; }
+.add-link-btn { font-size: 12px; color: #2563eb; background: none; border: none; cursor: pointer; text-align: left; padding: 4px 0; font-family: inherit; }
+
+.edit-footer { padding: 12px 16px; border-top: 1px solid #eee; display: flex; justify-content: flex-end; gap: 8px; }
+.edit-footer button { padding: 8px 20px; border-radius: 6px; font-size: 13px; cursor: pointer; font-family: inherit; }
+.btn-cancel { background: #f0f0f0; border: none; color: #555; }
+.btn-save { background: #333; border: none; color: #fff; }
+.btn-save:hover { background: #555; }
+.save-ok { color: #2a7; font-size: 12px; font-weight: 500; }
+
+.hidden { display: none; }
+</style>
+</head>
+<body>
+
+<div id="login-view" class="login-wrap">
+  <div class="login-box">
+    <h2>Admin Login</h2>
+    <div id="login-err" class="login-err hidden"></div>
+    <input type="password" id="pw-input" placeholder="Kurs-Passwort" autocomplete="current-password">
+    <button onclick="doLogin()">Einloggen</button>
+  </div>
+</div>
+
+<div id="admin-view" class="hidden">
+  <div class="admin-bar">
+    <span>Admin – Kursprogramm</span>
+    <button onclick="doLogout()">Abmelden</button>
+  </div>
+  <div id="schedule-list"></div>
+</div>
+
+<div id="overlay" class="overlay hidden"></div>
+
+<script>
+var schedule = [];
+var TYPES = {
+  rf: '#ff8080', rqf: '#ff80ff', bl: '#ffa500', es: '#f4cccc',
+  tnb: '#00cccc', s: '#c0c0c0', sg: '#a0a060', u: '#ffd700'
+};
+
+function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+// Auth
+function doLogin() {
+  var pw = document.getElementById('pw-input').value;
+  fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: pw }) })
+    .then(function(r) {
+      if (!r.ok) throw new Error();
+      return r.json();
+    })
+    .then(function() { init(); })
+    .catch(function() {
+      var err = document.getElementById('login-err');
+      err.textContent = 'Falsches Passwort';
+      err.classList.remove('hidden');
+    });
+}
+
+document.getElementById('pw-input').addEventListener('keydown', function(e) { if (e.key === 'Enter') doLogin(); });
+
+function doLogout() {
+  fetch('/api/logout', { method: 'POST' }).then(function() { location.reload(); });
+}
+
+function checkAuth() {
+  return fetch('/api/auth-check').then(function(r) { return r.json(); }).then(function(d) { return d.authenticated; });
+}
+
+// Render schedule list
+function renderList() {
+  var html = '';
+  schedule.forEach(function(day, di) {
+    html += '<div class="day-section">';
+    html += '<div class="day-header">' + day.weekday + ' ' + day.date.slice(8) + '.' + day.date.slice(5, 7).replace(/^0/, '') + ' – ' + day.label + '<span class="tv">TV: ' + esc(day.tv) + '</span></div>';
+    html += '<div class="block-list">';
+    day.blocks.forEach(function(b, bi) {
+      var color = TYPES[b.type] || TYPES.s;
+      var has = b.ort || (b.mitnehmen && b.mitnehmen.length > 0) || (b.links && b.links.length > 0);
+      var metaParts = [];
+      if (b.ort) metaParts.push(b.ort);
+      if (b.mitnehmen && b.mitnehmen.length > 0) metaParts.push(b.mitnehmen.join(', '));
+      if (b.links && b.links.length > 0) metaParts.push(b.links.length + ' Link(s)');
+      var metaStr = metaParts.join(' · ');
+
+      html += '<div class="block-item" data-di="' + di + '" data-bi="' + bi + '">';
+      html += '<div class="block-color" style="background:' + color + '"></div>';
+      html += '<div class="block-main">';
+      html += '<div class="block-left"><div class="bl-title">' + esc(b.title) + '</div><div class="bl-time">' + b.start + ' – ' + b.end + '</div></div>';
+      html += '<div class="block-right">';
+      if (metaStr) html += '<span class="block-meta has-data">' + esc(metaStr) + '</span>';
+      html += '<span class="block-edit-icon">✎</span>';
+      html += '</div></div></div>';
+    });
+    html += '</div></div>';
+  });
+  document.getElementById('schedule-list').innerHTML = html;
+
+  document.querySelectorAll('.block-item').forEach(function(el) {
+    el.addEventListener('click', function() {
+      openEdit(parseInt(this.dataset.di), parseInt(this.dataset.bi));
+    });
+  });
+}
+
+// Edit overlay
+function openEdit(di, bi) {
+  var block = schedule[di].blocks[bi];
+  var day = schedule[di];
+  var links = block.links || [];
+
+  var html = '<div class="edit-card">';
+  html += '<div class="edit-head"><div><h3>' + esc(block.title) + '</h3><span class="time">' + day.weekday + ' ' + day.date.slice(8) + '.' + day.date.slice(5, 7).replace(/^0/, '') + ' · ' + block.start + '–' + block.end + '</span></div>';
+  html += '<button class="edit-close" onclick="closeEdit()">×</button></div>';
+  html += '<div class="edit-body">';
+  html += '<div class="field"><label>Ort</label><input type="text" id="edit-ort" value="' + esc(block.ort || '') + '" placeholder="z.B. Hauptraum, Draussen, Küche"></div>';
+  html += '<div class="field"><label>Mitnehmen</label><input type="text" id="edit-mitnehmen" value="' + esc((block.mitnehmen || []).join(', ')) + '" placeholder="Kommagetrennt: Regenjacke, Notizheft"><div class="hint">Mehrere Einträge mit Komma trennen</div></div>';
+  html += '<div class="field"><label>Links</label><div id="links-container" class="links-list">';
+  links.forEach(function(l, li) {
+    html += linkRowHtml(li, l.label, l.url);
+  });
+  html += '</div><button class="add-link-btn" onclick="addLinkRow()">+ Link hinzufügen</button></div>';
+  html += '</div>';
+  html += '<div class="edit-footer"><span id="save-status"></span><button class="btn-cancel" onclick="closeEdit()">Abbrechen</button><button class="btn-save" onclick="saveEdit(' + di + ',' + bi + ')">Speichern</button></div>';
+  html += '</div>';
+
+  var overlay = document.getElementById('overlay');
+  overlay.innerHTML = html;
+  overlay.classList.remove('hidden');
+  overlay.onclick = function(e) { if (e.target === overlay) closeEdit(); };
+}
+
+function linkRowHtml(idx, label, url) {
+  return '<div class="link-row" data-link-idx="' + idx + '">' +
+    '<input type="text" placeholder="Label" value="' + esc(label || '') + '" class="link-label">' +
+    '<input type="text" placeholder="https://example.com/..." value="' + esc(url || '') + '" class="link-url">' +
+    '<button onclick="this.parentElement.remove()">×</button></div>';
+}
+
+function addLinkRow() {
+  var container = document.getElementById('links-container');
+  var idx = container.children.length;
+  container.insertAdjacentHTML('beforeend', linkRowHtml(idx, '', ''));
+}
+
+function closeEdit() {
+  document.getElementById('overlay').classList.add('hidden');
+}
+
+function saveEdit(di, bi) {
+  var ort = document.getElementById('edit-ort').value.trim();
+  var mitnehmen = document.getElementById('edit-mitnehmen').value;
+  var links = [];
+  document.querySelectorAll('#links-container .link-row').forEach(function(row) {
+    var label = row.querySelector('.link-label').value.trim();
+    var url = row.querySelector('.link-url').value.trim();
+    if (label && url) links.push({ label: label, url: url });
+  });
+
+  fetch('/api/schedule/' + di + '/' + bi, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ort: ort, mitnehmen: mitnehmen, links: links })
+  })
+  .then(function(r) {
+    if (!r.ok) throw new Error('Nicht autorisiert');
+    return r.json();
+  })
+  .then(function(data) {
+    schedule[di].blocks[bi] = data.block;
+    document.getElementById('save-status').innerHTML = '<span class="save-ok">Gespeichert ✓</span>';
+    renderList();
+    setTimeout(closeEdit, 600);
+  })
+  .catch(function(err) {
+    document.getElementById('save-status').innerHTML = '<span style="color:#c00;font-size:12px">' + err.message + '</span>';
+  });
+}
+
+// Init
+function init() {
+  document.getElementById('login-view').classList.add('hidden');
+  document.getElementById('admin-view').classList.remove('hidden');
+  fetch('/api/schedule').then(function(r) { return r.json(); }).then(function(data) {
+    schedule = data;
+    renderList();
+  });
+}
+
+// Check if already logged in
+checkAuth().then(function(ok) { if (ok) init(); });
+</script>
+</body>
+</html>

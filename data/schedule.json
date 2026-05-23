@@ -1,0 +1,951 @@
+[
+  {
+    "date": "2026-04-12",
+    "weekday": "So",
+    "label": "Vortag",
+    "tagesverantwortliche": "Lumos",
+    "blocks": [
+      {
+        "start": "09:00",
+        "end": "09:45",
+        "title": "Begrüssung",
+        "type": "rf",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "09:45",
+        "end": "10:30",
+        "title": "Kursrahmen",
+        "type": "rqf",
+        "ort": "Aufenthaltsraum, Pfadi Züri Seki",
+        "mitnehmen": [
+          "Schreibzeug",
+          "Notizheft",
+          "Laptop od. Handy"
+        ],
+        "links": [
+          {
+            "label": "Rückmeldung",
+            "url": "https://forms.gle/t6boLXCUNzcEEq21A"
+          },
+          {
+            "label": "Cudesch",
+            "url": "https://cudesch.scout.ch/de/login"
+          }
+        ]
+      },
+      {
+        "start": "10:30",
+        "end": "11:30",
+        "title": "Bedürfnisse",
+        "type": "bl",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "11:30",
+        "end": "12:00",
+        "title": "Intro Aktive Pause",
+        "type": "s",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "12:00",
+        "end": "12:45",
+        "title": "Pfadigrundlagen",
+        "type": "bl",
+        "ort": "",
+        "mitnehmen": [],
+        "links": [
+          {
+            "label": "das Pfadiprofil",
+            "url": "https://cudesch.scout.ch/de/books/pfadiprofil"
+          },
+          {
+            "label": "ganzheitliche Entwicklung",
+            "url": "https://cudesch.scout.ch/de/books/pfadiprofil/page/ganzheitliche-entwicklung-durch-vielseitiges-pfadiprogramm"
+          }
+        ]
+      },
+      {
+        "start": "12:45",
+        "end": "13:45",
+        "title": "Zmittag",
+        "type": "es",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "13:45",
+        "end": "14:30",
+        "title": "Konstruktives Gespräch",
+        "type": "tnb",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "14:30",
+        "end": "15:30",
+        "title": "SPOiZ",
+        "type": "sg",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "15:30",
+        "end": "16:30",
+        "title": "Bastelabschluss",
+        "type": "s",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "16:30",
+        "end": "17:00",
+        "title": "Abschluss",
+        "type": "s",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      }
+    ]
+  },
+  {
+    "date": "2026-04-18",
+    "weekday": "Sa",
+    "label": "Tag 1",
+    "tagesverantwortliche": "Bifidus",
+    "blocks": [
+      {
+        "start": "09:00",
+        "end": "10:00",
+        "title": "Anreise",
+        "type": "s",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "10:00",
+        "end": "10:30",
+        "title": "Welcome",
+        "type": "rf",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "10:30",
+        "end": "12:00",
+        "title": "Muster TNB",
+        "type": "tnb",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "12:00",
+        "end": "13:00",
+        "title": "Mittag",
+        "type": "es",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "13:00",
+        "end": "14:00",
+        "title": "Pfadiprofil",
+        "type": "tnb",
+        "ort": "Kiesplatz vor dem Haus",
+        "mitnehmen": [
+          "Laptop im grossen Aufenthaltsraum inkl. Aufladekabel",
+          "Schreibzeug"
+        ],
+        "links": [
+          {
+            "label": "Sicherheitsüberlegungen",
+            "url": "https://cudesch.scout.ch/de/books/sicherheit-verantwortung-tragen-Brc/page/sicherheitskonzept-fur-aktivitaten"
+          }
+        ]
+      },
+      {
+        "start": "14:00",
+        "end": "14:15",
+        "title": "RF",
+        "type": "rf",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "14:15",
+        "end": "15:15",
+        "title": "Planungsmethoden / TNB Planung",
+        "type": "tnb",
+        "ort": "",
+        "mitnehmen": [],
+        "links": [
+          {
+            "label": "Moto, Ideenfindung",
+            "url": "https://cudesch.scout.ch/de/books/programm-pfadi-leben/page/planen#bkmrk-methoden-der-motto-s"
+          },
+          {
+            "label": "Sharepoint",
+            "url": "https://drive.google.com/drive/folders/1gT8QDnK1JiTyMsLXTpWBTfaU0bFeuLrN?usp=sharing"
+          },
+          {
+            "label": "ËAG",
+            "url": "https://cudesch.scout.ch/de/books/die-pfadistufe-allzeit-bereit/page/wissensvermittlung"
+          },
+          {
+            "label": "Spiel und Sport S.20, GAG",
+            "url": "https://cudesch.scout.ch/de/books/lagersporttrekking-spiel-und-sport/page/zu-den-inhalten-von-lagersporttrekking-spiel-und-sport"
+          }
+        ]
+      },
+      {
+        "start": "15:15",
+        "end": "15:45",
+        "title": "Aktive Pause",
+        "type": "s",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "16:00",
+        "end": "18:30",
+        "title": "TNB Planen",
+        "type": "tnb",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "18:30",
+        "end": "20:00",
+        "title": "Znacht & Ämtli",
+        "type": "es",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      }
+    ]
+  },
+  {
+    "date": "2026-04-19",
+    "weekday": "So",
+    "label": "Tag 2",
+    "tagesverantwortliche": "Barutti",
+    "blocks": [
+      {
+        "start": "08:00",
+        "end": "09:00",
+        "title": "Zmorge",
+        "type": "es",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "09:00",
+        "end": "10:15",
+        "title": "TNB Rückmeldung verarbeiten",
+        "type": "tnb",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "10:15",
+        "end": "10:45",
+        "title": "Zeit zum Block vorbereiten",
+        "type": "s",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "10:45",
+        "end": "12:00",
+        "title": "TNB 1 & 2",
+        "type": "tnb",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "12:00",
+        "end": "13:30",
+        "title": "Mittag & Ämtli",
+        "type": "es",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "13:30",
+        "end": "14:45",
+        "title": "TNB 3 & 4",
+        "type": "tnb",
+        "ort": "",
+        "mitnehmen": [],
+        "links": [
+          {
+            "label": "Cudeschin",
+            "url": "https://cudeschin.pbs.ch/#!/article/03"
+          }
+        ]
+      },
+      {
+        "start": "14:45",
+        "end": "15:30",
+        "title": "RF & Zvieri",
+        "type": "rf",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "15:30",
+        "end": "16:45",
+        "title": "TNB 5 & 6",
+        "type": "tnb",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "17:00",
+        "end": "18:00",
+        "title": "QP",
+        "type": "tnb",
+        "ort": "",
+        "mitnehmen": [],
+        "links": [
+          {
+            "label": "Quartalsprogramm (QP)",
+            "url": "https://cudesch.scout.ch/de/books/programm-pfadi-leben/page/quartalsprogramm-qp"
+          }
+        ]
+      },
+      {
+        "start": "18:00",
+        "end": "18:30",
+        "title": "Gefässabschluss",
+        "type": "tnb",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "18:30",
+        "end": "20:00",
+        "title": "Znacht & Ämtli",
+        "type": "es",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      }
+    ]
+  },
+  {
+    "date": "2026-04-20",
+    "weekday": "Mo",
+    "label": "Tag 3",
+    "tagesverantwortliche": "Paladin",
+    "blocks": [
+      {
+        "start": "08:00",
+        "end": "09:00",
+        "title": "Zmorge",
+        "type": "es",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "09:00",
+        "end": "09:30",
+        "title": "RF",
+        "type": "rf",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "09:30",
+        "end": "11:00",
+        "title": "Inklusion",
+        "type": "bl",
+        "ort": "",
+        "mitnehmen": [
+          "Kopfhörer",
+          "Foulard"
+        ],
+        "links": [
+          {
+            "label": "Inklusion",
+            "url": "https://www.fragile.ch/news-detail/was-ist-inklusion/"
+          },
+          {
+            "label": "Pfasyl",
+            "url": "https://pfasylzueri.ch/"
+          },
+          {
+            "label": "PTA",
+            "url": "https://pfadi.swiss/de/pfadiprofil/pta/"
+          },
+          {
+            "label": "Diversität und Inklusion",
+            "url": "https://pfadi.swiss/de/pfadiaktivitaten/diversitaet-inklusion"
+          },
+          {
+            "label": "Pfadi Züri DINKL",
+            "url": "https://pfadi.zuerich/kantonalverband/kalei/dinkl/"
+          },
+          {
+            "label": "Rainbow",
+            "url": "https://www.chefkoch.de/rezepte/3127131465974625/Rainbow-Cocktail.html"
+          }
+        ]
+      },
+      {
+        "start": "11:00",
+        "end": "12:00",
+        "title": "Kinder und Jugendliche mit herausforderndem Verhalten 1",
+        "type": "bl",
+        "ort": "Aufenthaltsraum",
+        "mitnehmen": [
+          "Laptop",
+          "Schreibzeug"
+        ],
+        "links": [
+          {
+            "label": "Herausforderndes Verhalten",
+            "url": "https://cudesch.scout.ch/de/books/leiten-bewusst-handeln/page/beispiele"
+          },
+          {
+            "label": "Konsequenzen, Chancen geben, Programm",
+            "url": "https://cudesch.scout.ch/de/books/leiten-bewusst-handeln/page/genereller-umgang"
+          }
+        ]
+      },
+      {
+        "start": "12:00",
+        "end": "13:30",
+        "title": "Mittag & Ämtli",
+        "type": "es",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "13:30",
+        "end": "14:30",
+        "title": "Kinder und Jugendliche mit herausforderndem Verhalten 2",
+        "type": "bl",
+        "ort": "Aufenthaltsraum",
+        "mitnehmen": [
+          "Laptop",
+          "Schreibzeug"
+        ],
+        "links": []
+      },
+      {
+        "start": "14:30",
+        "end": "15:00",
+        "title": "Aktive Pause",
+        "type": "s",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "15:00",
+        "end": "17:00",
+        "title": "Leitungsstil, PSA",
+        "type": "bl",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "17:00",
+        "end": "17:30",
+        "title": "RF",
+        "type": "rf",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "17:30",
+        "end": "18:30",
+        "title": "Gefässabschluss",
+        "type": "bl",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "18:30",
+        "end": "20:00",
+        "title": "Znacht & Ämtli",
+        "type": "es",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      }
+    ]
+  },
+  {
+    "date": "2026-04-21",
+    "weekday": "Di",
+    "label": "Tag 4",
+    "tagesverantwortliche": "Gondura",
+    "blocks": [
+      {
+        "start": "08:00",
+        "end": "09:00",
+        "title": "Zmorge",
+        "type": "es",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "09:00",
+        "end": "09:30",
+        "title": "RF",
+        "type": "rf",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "09:30",
+        "end": "10:30",
+        "title": "Grundlagen",
+        "type": "u",
+        "ort": "Hauptraum",
+        "mitnehmen": [
+          "Laptop",
+          "Notitzmaterial",
+          "Pfaditechnik"
+        ],
+        "links": [
+          {
+            "label": "Swisstopo",
+            "url": "https://map.geo.admin.ch/#/map?lang=de&center=2660000,1190000&z=1&topic=ech&layers=ch.swisstopo.zeitreihen@year=1864,f;ch.bfs.gebaeude_wohnungs_register,f;ch.bav.haltestellen-oev,f;ch.swisstopo.swisstlm3d-wanderwege,f;ch.vbs.schiessanzeigen,f;ch.astra.wanderland-sperrungen_umleitungen,f&bgLayer=ch.swisstopo.pixelkarte-farbe"
+          },
+          {
+            "label": "Marschzeittabelle",
+            "url": "https://pfadi.swiss/de/publikationen-downloads/downloads/detail/447/marschzeitberechnung-cudesch/"
+          },
+          {
+            "label": "Thilo Pfaditechnik",
+            "url": "https://thilo.scouts.ch/"
+          }
+        ]
+      },
+      {
+        "start": "10:30",
+        "end": "11:00",
+        "title": "Aktive Pause",
+        "type": "s",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "11:00",
+        "end": "12:00",
+        "title": "Sicherheit",
+        "type": "u",
+        "ort": "",
+        "mitnehmen": [],
+        "links": [
+          {
+            "label": "SiKo Wanderung",
+            "url": "https://cudesch.scout.ch/de/books/sicherheit-verantwortung-tragen-Brc/page/beispiel-sicherheitskonzept-wanderung"
+          },
+          {
+            "label": "Sicherheitsrelevante Aktivitäten",
+            "url": "https://cudesch.scout.ch/de/books/sicherheit-verantwortung-tragen-Brc/page/was-sind-sicherheitsrelevante-aktivitaten"
+          },
+          {
+            "label": "3x3",
+            "url": "https://cudesch.scout.ch/de/books/sicherheit-verantwortung-tragen-Brc/page/die-methode-3-x-3"
+          },
+          {
+            "label": "Sorgfaltspflicht",
+            "url": "https://cudesch.scout.ch/de/books/sicherheit-verantwortung-tragen-Brc/page/sorgfaltspflicht"
+          },
+          {
+            "label": "SiMo",
+            "url": "https://pfadi.swiss/media/files/66/2025-0374_mb-unfallpraevention-lst-berg-winter-wasser_de.pdf"
+          }
+        ]
+      },
+      {
+        "start": "12:00",
+        "end": "13:30",
+        "title": "Mittag & Ämtli",
+        "type": "es",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "13:30",
+        "end": "15:30",
+        "title": "Planen",
+        "type": "u",
+        "ort": "",
+        "mitnehmen": [],
+        "links": [
+          {
+            "label": "Sicherheit in Lagersport/Trekking",
+            "url": "https://www.jugendundsport.ch/de/sicherheit-lagersport-trekking"
+          }
+        ]
+      },
+      {
+        "start": "15:30",
+        "end": "16:00",
+        "title": "Aktive Pause",
+        "type": "s",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "16:00",
+        "end": "18:00",
+        "title": "Planen",
+        "type": "u",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "18:00",
+        "end": "18:30",
+        "title": "RF",
+        "type": "rf",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "18:30",
+        "end": "20:00",
+        "title": "Znacht & Ämtli",
+        "type": "es",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      }
+    ]
+  },
+  {
+    "date": "2026-04-22",
+    "weekday": "Mi",
+    "label": "Tag 5",
+    "tagesverantwortliche": "Zulenia",
+    "blocks": [
+      {
+        "start": "08:00",
+        "end": "09:00",
+        "title": "Zmorge",
+        "type": "es",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "09:00",
+        "end": "20:00",
+        "title": "Unternehmung",
+        "type": "u",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      }
+    ]
+  },
+  {
+    "date": "2026-04-23",
+    "weekday": "Do",
+    "label": "Tag 6",
+    "tagesverantwortliche": "Corzo",
+    "blocks": [
+      {
+        "start": "08:00",
+        "end": "09:00",
+        "title": "Zmorge",
+        "type": "es",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "09:00",
+        "end": "10:30",
+        "title": "Auswertung",
+        "type": "u",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "10:30",
+        "end": "11:00",
+        "title": "RF",
+        "type": "rf",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "11:00",
+        "end": "12:00",
+        "title": "Gefässabschluss",
+        "type": "u",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "12:00",
+        "end": "13:30",
+        "title": "Mittag & Ämtli",
+        "type": "es",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "13:30",
+        "end": "15:30",
+        "title": "Fördern",
+        "type": "tnb",
+        "ort": "",
+        "mitnehmen": [],
+        "links": [
+          {
+            "label": "Pfadiprofil",
+            "url": "https://cudesch.scout.ch/de/books/pfadiprofil/page/ubersicht-methoden"
+          }
+        ]
+      },
+      {
+        "start": "15:30",
+        "end": "16:00",
+        "title": "RF",
+        "type": "rf",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "16:00",
+        "end": "18:00",
+        "title": "Fördern",
+        "type": "bl",
+        "ort": "",
+        "mitnehmen": [],
+        "links": [
+          {
+            "label": "Angepasster Leitungsstiel",
+            "url": "https://cudesch.scout.ch/de/books/leiten-bewusst-handeln/page/der-situation-angepasstes-fuhren"
+          },
+          {
+            "label": "Situationsbeispiele",
+            "url": "https://cudesch.scout.ch/de/books/leiten-bewusst-handeln/page/situationsbeispiele-und-reaktionen"
+          }
+        ]
+      },
+      {
+        "start": "18:30",
+        "end": "20:00",
+        "title": "Znacht & Ämtli",
+        "type": "es",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "20:00",
+        "end": "22:00",
+        "title": "Stiller Moment",
+        "type": "sg",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      }
+    ]
+  },
+  {
+    "date": "2026-04-24",
+    "weekday": "Fr",
+    "label": "Tag 7",
+    "tagesverantwortliche": "Saphir",
+    "blocks": [
+      {
+        "start": "08:00",
+        "end": "09:00",
+        "title": "Zmorge",
+        "type": "es",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "09:00",
+        "end": "09:30",
+        "title": "RF",
+        "type": "rf",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "09:30",
+        "end": "11:30",
+        "title": "Fördern",
+        "type": "u",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "11:30",
+        "end": "12:00",
+        "title": "Aktive Pause",
+        "type": "s",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "12:00",
+        "end": "13:30",
+        "title": "Mittag & Ämtli",
+        "type": "es",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "13:30",
+        "end": "18:00",
+        "title": "Ueberraschung",
+        "type": "sg",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "18:00",
+        "end": "22:00",
+        "title": "Abschlussabend",
+        "type": "s",
+        "ort": "",
+        "mitnehmen": [
+          "bliblablub"
+        ],
+        "links": []
+      }
+    ]
+  },
+  {
+    "date": "2026-04-25",
+    "weekday": "Sa",
+    "label": "Tag 8",
+    "tagesverantwortliche": "Lumos",
+    "blocks": [
+      {
+        "start": "08:00",
+        "end": "09:00",
+        "title": "Zmorge",
+        "type": "es",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "09:00",
+        "end": "11:00",
+        "title": "Quali Gespräche",
+        "type": "rqf",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "11:00",
+        "end": "12:30",
+        "title": "Hausputz",
+        "type": "s",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "12:30",
+        "end": "14:00",
+        "title": "Mittag",
+        "type": "es",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "14:00",
+        "end": "15:00",
+        "title": "Wie Weiter?",
+        "type": "rqf",
+        "ort": "Probably irgendwo bim Huus :)",
+        "mitnehmen": [
+          "Handy"
+        ],
+        "links": [
+          {
+            "label": "Kurse",
+            "url": "https://db.scout.ch/de/list_courses"
+          }
+        ]
+      },
+      {
+        "start": "15:00",
+        "end": "16:00",
+        "title": "Auswertung",
+        "type": "rqf",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      },
+      {
+        "start": "16:00",
+        "end": "17:00",
+        "title": "Rückreise",
+        "type": "s",
+        "ort": "",
+        "mitnehmen": [],
+        "links": []
+      }
+    ]
+  }
+]
